@@ -120,9 +120,14 @@
       visibility: hidden;
       transition: opacity 0.2s, visibility 0.2s;
     }
-    .menu-item:hover .menu-dropdown {
-      opacity: 1;
-      visibility: visible;
+    @media (hover: hover) and (pointer: fine) {
+      .menu-item:hover .menu-dropdown {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+    @media (any-pointer: coarse) {
+      .menu-dropdown { display: none; }
     }
     .menu-dropdown a {
       display: block;
@@ -159,6 +164,11 @@
       line-height: 1.4;
       height: 1.4em;
       letter-spacing: normal;
+      white-space: nowrap;
+    }
+    .greeting:lang(ur) {
+      font-family: "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+      font-weight: 400;
     }
     @media (prefers-reduced-motion: no-preference) {
       .greeting::after {
@@ -255,7 +265,11 @@
 
     .logo-avatar:has(img) .avatar-placeholder { display: none; }
     @media (max-width: 640px) {
-      .greeting { font-size: 34px; }
+      .greeting {
+        font-size: 34px;
+        line-height: 1.9;
+        height: 1.9em;
+      }
       .header { padding: 20px 24px; }
       .logo { font-size: 18px; }
       .logo-avatar { width: 36px; height: 36px; font-size: 14px; }
